@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-parchment: #fbf7ee;
+  --color-parchment-deep: #f2ead9;
+  --color-ink: #1c2430;
+  --color-ink-muted: #526071;
+  --color-emerald-andes: #0e7c5a;
+  --color-gold-dorado: #d98a16;
+  --color-blue-caribe: #1466a6;
+  --color-terracotta: #c84b31;
+  --color-orchid: #6e42a8;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile storybook card elevation (single-level) */
+.story-card {
+  background: #ffffff;
+  border: 1.5px solid #e5dac3;
+  box-shadow: 0 3px 0 #e2d4b8, 0 8px 20px rgba(48, 36, 18, 0.05);
+}
+
+.story-card-warm {
+  background: #f6efe0;
+  border: 1.5px solid #e1d3b5;
+  box-shadow: 0 2px 0 #dfd0b1;
+}
+
+.story-btn {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+.story-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.82); opacity: 0; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes mapPinPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-pop-in,
+  .animate-bounce-in {
+    animation: none !important;
+  }
+  .story-btn {
+    transition: none !important;
+  }
+}
+
+/* Soft storybook dot pattern background for play views */
+.atlas-canvas {
+  background-color: #fbf7ee;
+  background-image:
+    radial-gradient(rgba(196, 174, 134, 0.24) 1px, transparent 1px),
+    radial-gradient(circle at 12% 8%, rgba(14, 124, 90, 0.06), transparent 36%),
+    radial-gradient(circle at 90% 18%, rgba(217, 138, 22, 0.07), transparent 32%),
+    radial-gradient(circle at 80% 88%, rgba(20, 102, 166, 0.06), transparent 34%);
+  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3ecdd;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc0a2;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b5a27d;
+}

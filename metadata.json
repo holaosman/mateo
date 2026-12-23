@@ -1,0 +1,6 @@
+{
+  "name": "Mateo: La gran aventura del conocimiento",
+  "description": "Videojuego educativo de aventuras para Mateo (7 años) con 10 mundos de aprendizaje, evaluación diagnóstica, aprendizaje adaptativo, más de 1.200 ejercicios alineados con Colombia (1° y 2°) y México (Fase 3), misiones diarias, recompensas y panel para padres.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
